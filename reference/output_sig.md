@@ -48,7 +48,7 @@ output_sig(
   signatures = sim_sigs, format = "csv",
   file.name = tools::file_path_sans_ext(tmpfile)
 )
-#> ✔ Signature data saved to /tmp/RtmpMuorVG/file1b063711c4c6.csv
+#> ✔ Signature data saved to /tmp/RtmpAllMOJ/file51eb688c20f0.csv
 #>    Signature1 Signature2 Signature3
 #> 1       Gene1     Gene51    Gene101
 #> 2       Gene2     Gene52    Gene102

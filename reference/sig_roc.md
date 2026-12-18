@@ -117,9 +117,6 @@ result <- sig_roc(data = test_data, response = "OS_status",
                   variables = c("Marker1", "Marker2"),
                   smooth = FALSE)
 #> ℹ Input data preview:
-#> Registered S3 method overwritten by 'pROC':
-#>   method   from            
-#>   plot.roc spatstat.explore
 #> Setting levels: control = 0, case = 1
 #> Setting direction: controls > cases
 #> Setting levels: control = 0, case = 1

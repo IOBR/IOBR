@@ -211,14 +211,6 @@ results <- iobr_cor_plot(
   path = tempdir()
 )
 #> ℹ Processing signature: "signature"
-#> tidyHeatmap says: (once per session) from release 1.7.0 the scaling is set to "none" by default. Please use scale = "row", "column" or "both" to apply scaling
-#> tidyHeatmap says: If you use tidyHeatmap for scientific research, please cite: Mangiola, S. and Papenfuss, A.T., 2020. 'tidyHeatmap: an R package for modular heatmap production based on tidy principles.' Journal of Open Source Software. doi:10.21105/joss.02472.
-#> This message is displayed once per session.
-#> Warning: `when()` was deprecated in purrr 1.0.0.
-#> ℹ Please use `if` instead.
-#> ℹ The deprecated feature was likely used in the tidyHeatmap package.
-#>   Please report the issue at
-#>   <https://github.com/stemangiola/tidyHeatmap/issues>.
 #> ℹ Heatmap3 palettes: pheatmap, peach, blues, virids, reds, normal
 
 #> ℹ Computing spearman correlation for 3 features
