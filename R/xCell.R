@@ -27,6 +27,8 @@ xCellAnalysis <- function(expr, signatures = NULL, genes = NULL,
                           spill = NULL, rnaseq = TRUE, file.name = NULL, scale = TRUE,
                           alpha = 0.5, save.raw = FALSE,
                           cell.types.use = NULL) {
+  rlang::check_installed("GSVA")
+
   # Input validation
   if (is.null(expr)) {
     cli::cli_abort("{.arg expr} cannot be NULL")
@@ -109,6 +111,8 @@ xCellAnalysis <- function(expr, signatures = NULL, genes = NULL,
 #'
 #' @keywords internal
 rawEnrichmentAnalysis <- function(expr, signatures, genes, file.name = NULL) {
+  rlang::check_installed("GSVA")
+
   # Reduce expression dataset to required genes
   shared.genes <- intersect(rownames(expr), genes)
   cli::cli_alert_info("Number of genes: {length(shared.genes)}")

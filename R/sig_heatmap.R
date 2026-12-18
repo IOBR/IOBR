@@ -84,6 +84,7 @@ sig_heatmap <- function(input,
   if (is.null(input)) return(NULL)
   rlang::check_installed("tidyHeatmap")
   rlang::check_installed("circlize")
+  rlang::check_installed("ComplexHeatmap")
 
   input <- as.data.frame(input)
 
@@ -199,39 +200,37 @@ sig_heatmap <- function(input,
 
   # Build heatmap
   if (is.null(condition)) {
-    pp <- pf_long_group %>%
-      dplyr::group_by(.data$target_group) %>%
-      tidyHeatmap::heatmap(
-        .column = idd,
-        .row = variables,
-        .value = value,
-        palette_grouping = list(color_box2),
-        scale = scale_mode,
-        column_title = column_title,
-        row_title = row_title,
-        palette_value = heatmap_col,
-        show_column_names = show_heatmap_col_name,
-        column_names_gp = grid::gpar(fontsize = size_col),
-        row_names_gp = grid::gpar(fontsize = size_row),
-        column_names_rot = angle_col
-      )
+    pp <- .grouped_heatmap(
+      data = dplyr::group_by(pf_long_group, .data$target_group),
+      column = "idd",
+      row = "variables",
+      value = "value",
+      palette_grouping = list(color_box2),
+      palette_value = heatmap_col,
+      show_column_names = show_heatmap_col_name,
+      scale = scale_mode,
+      column_title = column_title,
+      row_title = row_title,
+      size_col = size_col,
+      size_row = size_row,
+      angle_col = angle_col
+    )
   } else {
-    pp <- pf_long_group %>%
-      dplyr::group_by(.data$condition, .data$target_group) %>%
-      tidyHeatmap::heatmap(
-        .column = idd,
-        .row = variables,
-        .value = value,
-        palette_grouping = list(color_box1, color_box2),
-        scale = scale_mode,
-        column_title = column_title,
-        row_title = row_title,
-        palette_value = heatmap_col,
-        show_column_names = show_heatmap_col_name,
-        column_names_gp = grid::gpar(fontsize = size_col),
-        row_names_gp = grid::gpar(fontsize = size_row),
-        column_names_rot = angle_col
-      )
+    pp <- .grouped_heatmap(
+      data = dplyr::group_by(pf_long_group, .data$condition, .data$target_group),
+      column = "idd",
+      row = "variables",
+      value = "value",
+      palette_grouping = list(color_box1, color_box2),
+      palette_value = heatmap_col,
+      show_column_names = show_heatmap_col_name,
+      scale = scale_mode,
+      column_title = column_title,
+      row_title = row_title,
+      size_col = size_col,
+      size_row = size_row,
+      angle_col = angle_col
+    )
   }
 
   if (isTRUE(show_plot) && interactive()) {
@@ -243,12 +242,7 @@ sig_heatmap <- function(input,
     idx <- index %||% 1
     outfile <- file.path(out_dir, paste0(idx, "-", group, "-tidyheatmap.pdf"))
 
-    pp %>%
-      tidyHeatmap::save_pdf(
-        filename = outfile,
-        width = width,
-        height = height_heatmap
-      )
+    .save_heatmap_pdf(pp, outfile, width = width, height = height_heatmap)
 
     cli::cli_alert_success("Heatmap saved to: {.path {outfile}}")
   }

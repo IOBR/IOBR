@@ -5,11 +5,16 @@
 * macos-latest (on GitHub Actions), R-release
 
 ## Resubmission notes
-Minor release to ship small bug fixes for plotting and data-download functions. This release was requested in response to the upcoming purrr release (https://github.com/IOBR/IOBR/issues/139); we verified that IOBR uses none of the purrr functions deprecated in purrr 1.0.0 (e.g., `when()`), so the package is unaffected by the API removals.
+This patch release addresses the IOBR 2.2.4 CRAN check failures reported on 2026-12-18.
 
-Changes made in response to Uwe Ligges' comments:
-* Dropped the `Additional_repositories` field from `DESCRIPTION` as requested; Bioconductor dependencies are resolved via the standard BiocManager repository setup, so the field was unnecessary.
-* Fixed an invalid URL in `README.md` (the GitHub stars badge pointed to a 404 `stargazers` page; it now links to the repository homepage).
+### Example failure with purrr 1.0.0 and later
+* The `iobr_cor_plot()` example failed inside `tidyHeatmap::heatmap()` because tidyHeatmap 1.13.1 calls the defunct `purrr::when()` function.
+* Added an internal compatibility renderer using `ComplexHeatmap` for purrr >= 1.0.0. Older purrr versions continue to use the existing tidyHeatmap path.
+* Applied the same compatibility handling to `sig_heatmap()` because it shares the affected upstream call.
+
+### Bioconductor dependency availability
+* Moved `GSVA` from `Imports` to `Suggests`, so installation on R versions without a compatible Bioconductor release is no longer blocked. Functions requiring GSVA check for it at runtime.
+* Removed `easier` from `Suggests` because it is not available on the affected CRAN check flavor. `LR_cal()` retains a runtime dependency check and resolves the optional function dynamically.
 
 ## R CMD check results
 

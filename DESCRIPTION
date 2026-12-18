@@ -1,6 +1,6 @@
 Package: IOBR
 Title: Immune Oncology Biological Research
-Version: 2.2.4
+Version: 2.2.5
 Authors@R: c(
     person("Dongqiang", "Zeng", , "interlaken@smu.edu.cn", role = "aut"),
     person("Yiran", "Fang", , "fyr_nate@163.com", role = "aut"),
@@ -36,7 +36,6 @@ Imports:
     dplyr,
     ggplot2,
     glmnet,
-    GSVA,
     methods,
     purrr,
     rlang,
@@ -57,7 +56,6 @@ Suggests:
     doParallel,
     DOSE,
     e1071,
-    easier,
     enrichplot,
     factoextra,
     FactoMineR,
@@ -95,6 +93,7 @@ Suggests:
     SeuratObject,
     sva,
     testthat (>= 3.0.0),
+    GSVA,
     tidyHeatmap,
     timeROC,
     webr,

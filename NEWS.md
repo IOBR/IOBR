@@ -1,3 +1,15 @@
+# IOBR 2.2.5
+
+## Bug Fixes
+
+* `iobr_cor_plot()` now uses a compatible `ComplexHeatmap` rendering path when `tidyHeatmap` calls the removed `purrr::when()` function, fixing CRAN example errors with purrr 1.0.0 and later.
+* `xCellAnalysis()` now checks for the optional `GSVA` package before loading reference data and reports an actionable installation error.
+
+## CRAN Compatibility
+
+* Moved `GSVA` from `Imports` to `Suggests` so Bioconductor-only functionality does not prevent installation on R versions without a compatible Bioconductor release.
+* Removed the unavailable Bioconductor package `easier` from `Suggests`; `LR_cal()` still checks for it at runtime and resolves its function dynamically to avoid an undeclared-dependency warning.
+
 # IOBR 2.2.4
 
 ## Improvements

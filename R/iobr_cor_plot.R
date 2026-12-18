@@ -122,6 +122,7 @@ iobr_cor_plot <- function(pdata_group,
                           fig.type = "pdf") {
   rlang::check_installed("ggpubr")
   rlang::check_installed("tidyHeatmap")
+  rlang::check_installed("ComplexHeatmap")
 
   if (is.null(signature_group)) {
     cli::cli_abort("{.arg signature_group} must be provided")
@@ -422,25 +423,24 @@ iobr_cor_plot <- function(pdata_group,
       show_palettes = show_palettes
     )
 
-    pp <- pf_long_group %>%
-      dplyr::group_by(.data$target_group) %>%
-      tidyHeatmap::heatmap(
-        .column = ID, .row = variables, .value = value,
-        palette_grouping = list(c(color_box)),
-        palette_value = heatmap_col,
-        show_column_names = show_heatmap_col_name
-      )
+    pp <- .grouped_heatmap(
+      data = dplyr::group_by(pf_long_group, .data$target_group),
+      column = "ID",
+      row = "variables",
+      value = "value",
+      palette_grouping = list(c(color_box)),
+      palette_value = heatmap_col,
+      show_column_names = show_heatmap_col_name
+    )
 
     if (show_plot) print(pp)
 
     if (save_results) {
-      pp %>% tidyHeatmap::save_pdf(
-        paste0(
-          abspath, index, "-", x, "-3-", ProjectID, "-", group, "-", group_name,
-          "-tidyheatmap.pdf"
-        ),
-        width = 8, height = height_heatmap
+      output_file <- paste0(
+        abspath, index, "-", x, "-3-", ProjectID, "-", group, "-", group_name,
+        "-tidyheatmap.pdf"
       )
+      .save_heatmap_pdf(pp, output_file, width = 8, height = height_heatmap)
     }
 
     # Create correlation plot for continuous targets

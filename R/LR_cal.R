@@ -69,7 +69,8 @@ LR_cal <- function(eset, data_type = c("count", "tpm"), id_type = "ensembl", can
     cli::cli_abort("No valid features remaining after filtering")
   }
 
-  res <- easier::compute_LR_pairs(RNA_tpm = eset, cancer_type = cancer_type, verbose = TRUE)
+  compute_lr_pairs <- getExportedValue("easier", "compute_LR_pairs")
+  res <- compute_lr_pairs(RNA_tpm = eset, cancer_type = cancer_type, verbose = TRUE)
 
   tibble::rownames_to_column(res, var = "ID")
 }
