@@ -129,14 +129,13 @@ rawEnrichmentAnalysis <- function(expr, signatures, genes, file.name = NULL) {
 
   # Run ssGSEA analysis for the ranked gene expression dataset
   if (is.null(FA[["method"]])) {
-    params <- GSVA::gsvaParam(
+    params <- GSVA::ssgseaParam(
       exprData = as.matrix(expr),
       geneSets = signatures,
       minSize = 1,
       maxSize = Inf,
-      tau = 1,
-      maxDiff = TRUE,
-      absRanking = FALSE
+      alpha = 0.25,
+      normalize = FALSE
     )
 
     rlang::check_installed("BiocParallel")
